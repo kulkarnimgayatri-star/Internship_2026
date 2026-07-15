@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Event Management System — Presentation</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="presentation">
+    <nav class="controls">
+      <button id="prev" aria-label="Previous">◀</button>
+      <div id="progress"><span id="progress-bar"></span></div>
+      <button id="next" aria-label="Next">▶</button>
+    </nav>
+
+    <div class="slides">
+      <!-- Slide 1: Cover -->
+      <section class="slide active" data-index="0" id="slide-0">
+        <div class="card cover-slide-card">
+          <div class="cover-top">
+            SOFTWARE DEVELOPMENT INTERNSHIP &bull; PETCHEM IT &bull; RELIANCE INDUSTRIES LIMITED
+          </div>
+          
+          <div class="cover-middle">
+            <h1 class="huge-title">INTERNSHIP REPORT</h1>
+            <h3 class="cover-subtitle">Event Management System</h3>
+          </div>
+          
+          <div class="cover-bottom">
+            <div class="cover-presenter">
+              <span class="presenter-name">Gayatri Kulkarni</span>
+                <span class="mentor-name">Mentor: Mr. Sahil Dhanvij</span>
+            </div>
+            <div class="cover-tech-stack">
+              <span>ANGULAR &bull; SPRING BOOT &bull; JAVA</span>
+              <span>MYSQL &bull; REST API &bull; EMS SYNC</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Overview -->
+      <section class="slide" data-index="1" id="slide-1">
+        <div class="card">
+          <h2>Project Overview</h2>
+          <p class="lead">Build an admin-oriented Event Management System to register, manage, and sync events across downstream systems.</p>
+          
+          <h3 style="margin-top:20px">⚙️ Key Implementation Notes</h3>
+          <div class="notes-grid">
+            <div class="note">
+              <div class="note-icon">🖥️</div>
+              <strong>Admin Event CRUD UI</strong>
+              <p>Paginated listing, add/edit/view/delete in Angular — matched CE UX patterns with discard prompts, delete confirmations, back navigation.</p>
+            </div>
+            <div class="note">
+              <div class="note-icon">🗄️</div>
+              <strong>MySQL Source of Truth</strong>
+              <p>JPA <em>ems_event</em> in Downstream Visit — create, update, soft-delete with creator-only rules and audit logs.</p>
+            </div>
+            <div class="note">
+              <div class="note-icon">📦</div>
+              <strong>Brand/Product Dropdowns</strong>
+              <p>Form fields proxied to EMS microservice via CE — API-KEY inter-service authentication for secure access.</p>
+            </div>
+            <div class="note">
+              <div class="note-icon">🔄</div>
+              <strong>Event Sync Pipeline</strong>
+              <p>Post-create Downstream → EMS POST <code>/event/syncEmsEvent</code> — best-effort with MySQL save never rolling back on sync failure.</p>
+            </div>
+            <div class="note">
+              <div class="note-icon">🔌</div>
+              <strong>EMS Microservice Layer</strong>
+              <p><em>EmsEventMaster</em> Mongo model + sync service — dry-run logging until collection access is ready for production.</p>
+            </div>
+            <div class="note">
+              <div class="note-icon">🔒</div>
+              <strong>Dual Auth Model</strong>
+              <p>JWT for UI→Downstream; API key for dropdown APIs; internal sync endpoint for the create pipeline with role-based access.</p>
+            </div>
+            <div class="note">
+              <div class="note-icon">⏳</div>
+              <strong>Pending — Public Pages</strong>
+              <p>Visitor landing + enquiry forms explored then reverted; admin module live, public experience is next priority.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Tech Stack -->
+      <section class="slide" data-index="2" id="slide-2">
+        <div class="card">
+          <h2>💻 Technology Stack</h2>
+          <p class="lead" style="margin-bottom: 20px;">Modern, industry-standard technologies for scalability and maintainability.</p>
+          <div class="stack-grid">
+            <div class="stack-item">
+              <div class="stack-icon">⚛️</div>
+              <div class="stack-name">Angular</div>
+              <p>Frontend framework for responsive admin UI</p>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">🚀</div>
+              <div class="stack-name">Spring Boot</div>
+              <p>Backend microservices & REST APIs</p>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">☕</div>
+              <div class="stack-name">Java</div>
+              <p>Core backend language for robustness</p>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">🗃️</div>
+              <div class="stack-name">MySQL</div>
+              <p>Relational database for event storage</p>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">🔗</div>
+              <div class="stack-name">REST API</div>
+              <p>Service-to-service communication</p>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">🔨</div>
+              <div class="stack-name">Maven</div>
+              <p>Dependency & build management</p>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">📚</div>
+              <div class="stack-name">Git</div>
+              <p>Version control & collaboration</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Architecture -->
+      <section class="slide" data-index="3" id="slide-3">
+        <div class="card">
+          <h2>🏗️ System Architecture</h2>
+          <p class="lead" style="margin-bottom: 14px;">Clean, decoupled layers for maintainability and reliable sync.</p>
+          <div class="arch-wrap">
+            <svg viewBox="0 0 900 120" class="arch-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#7c5cfc"></path>
+                </marker>
+              </defs>
+              <rect x="10" y="20" rx="12" ry="12" width="120" height="60" fill="#0f0e2a" stroke="#7c5cfc" stroke-width="2"/>
+              <text x="70" y="55" text-anchor="middle" fill="#f0f4ff" font-weight="700" font-size="13">User</text>
+
+              <rect x="180" y="20" rx="12" ry="12" width="160" height="60" fill="#0a1a20" stroke="#00c9b1" stroke-width="2"/>
+              <text x="260" y="55" text-anchor="middle" fill="#f0f4ff" font-weight="700" font-size="13">Angular UI</text>
+
+              <rect x="370" y="20" rx="12" ry="12" width="140" height="60" fill="#0f0e2a" stroke="#7c5cfc" stroke-width="2"/>
+              <text x="440" y="55" text-anchor="middle" fill="#f0f4ff" font-weight="700" font-size="13">REST API</text>
+
+              <rect x="530" y="20" rx="12" ry="12" width="160" height="60" fill="#0a1a20" stroke="#00c9b1" stroke-width="2"/>
+              <text x="610" y="55" text-anchor="middle" fill="#f0f4ff" font-weight="700" font-size="13">Spring Boot</text>
+
+              <rect x="700" y="20" rx="12" ry="12" width="140" height="60" fill="#0f0e2a" stroke="#7c5cfc" stroke-width="2"/>
+              <text x="770" y="55" text-anchor="middle" fill="#f0f4ff" font-weight="700" font-size="13">MySQL</text>
+
+              <line x1="130" y1="50" x2="180" y2="50" stroke="#7c5cfc" stroke-width="3" marker-end="url(#arrow)" />
+              <line x1="340" y1="50" x2="370" y2="50" stroke="#7c5cfc" stroke-width="3" marker-end="url(#arrow)" />
+              <line x1="510" y1="50" x2="530" y2="50" stroke="#7c5cfc" stroke-width="3" marker-end="url(#arrow)" />
+              <line x1="690" y1="50" x2="700" y2="50" stroke="#7c5cfc" stroke-width="3" marker-end="url(#arrow)" />
+            </svg>
+          </div>
+          <div class="arch-notes">
+            <div><strong>👤 User Layer:</strong> Engagement teams access the Angular admin interface.</div>
+            <div><strong>🎨 UI Layer:</strong> Angular validates input and handles rich UX patterns.</div>
+            <div><strong>🔗 API Layer:</strong> REST endpoints expose CRUD operations with JWT auth.</div>
+            <div><strong>⚙️ Service Layer:</strong> Spring Boot business logic, sync to microservices, error handling.</div>
+            <div><strong>💾 Data Layer:</strong> MySQL as single source of truth with soft-delete and audit trails.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Features -->
+      <section class="slide" data-index="4" id="slide-4">
+        <div class="card">
+          <h2>✨ Key Features</h2>
+          <p class="lead" style="margin-bottom: 16px;">Comprehensive admin capabilities for event lifecycle management.</p>
+          <div class="features-grid">
+            <div class="feature">
+              <div class="icon">🔐</div>
+              <strong>Secure Login</strong>
+              <p>JWT-based authentication with role-based access control</p>
+            </div>
+            <div class="feature">
+              <div class="icon">📋</div>
+              <strong>Event Listing</strong>
+              <p>Paginated, sortable, filterable event list view</p>
+            </div>
+            <div class="feature">
+              <div class="icon">➕</div>
+              <strong>Create Events</strong>
+              <p>Rich form with brand/product dropdowns & validation</p>
+            </div>
+            <div class="feature">
+              <div class="icon">✏️</div>
+              <strong>Edit Events</strong>
+              <p>Update event details with audit logging</p>
+            </div>
+            <div class="feature">
+              <div class="icon">🗑️</div>
+              <strong>Soft Delete</strong>
+              <p>Safe deletion with creator-only permissions</p>
+            </div>
+            <div class="feature">
+              <div class="icon">🔎</div>
+              <strong>Advanced Search</strong>
+              <p>Search by title, date, brand, or status</p>
+            </div>
+            <div class="feature">
+              <div class="icon">📄</div>
+              <strong>Pagination</strong>
+              <p>Server-side pagination for large datasets</p>
+            </div>
+            <div class="feature">
+              <div class="icon">✅</div>
+              <strong>Validation</strong>
+              <p>Client & server-side form validation</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Workflow -->
+      <section class="slide" data-index="5" id="slide-5">
+        <div class="card">
+          <h2>🔄 Project Workflow & Pipeline</h2>
+          <p class="lead" style="margin-bottom: 18px;">Event lifecycle from creation to downstream sync.</p>
+          <ol class="timeline">
+            <li><strong>1. Admin Creates Event</strong> in Angular UI with brand/product details</li>
+            <li><strong>2. REST API Validates</strong> and saves to MySQL via Spring Boot</li>
+            <li><strong>3. Sync to EMS</strong> microservice via POST /event/syncEmsEvent (best-effort)</li>
+            <li><strong>4. Downstream Consumption</strong> by related systems and workflows</li>
+            <li><strong>5. Public Landing Pages</strong> will display events and capture enquiries</li>
+          </ol>
+          <div class="workflow-note">
+            <strong>💡 Key Point:</strong> MySQL save is never rolled back on sync failure — ensures data reliability while allowing async reconciliation.
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Thank You -->
+      <section class="slide" data-index="6" id="slide-6">
+        <div class="card thank-card">
+          <div class="thank-canvas">
+            <div class="ty-thanks">Thank You</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="dots" aria-hidden="true"></div>
+  </div>
+
+  <!-- Lightbox Overlay -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close image display">&times;</button>
+    <img class="lightbox-content" id="lightbox-img" src="" alt="" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
